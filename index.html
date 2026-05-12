@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMIDave's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #222222;
+    --border: #2a2a2a;
+    --accent: #f5c842;
+    --accent2: #e8b83a;
+    --text: #e8e8e8;
+    --muted: #888;
+    --faint: #555;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* COVER */
+  .cover {
+    width: calc(100% + 48px);
+    margin-left: -24px;
+    height: 200px;
+    background: linear-gradient(135deg, #1a1500 0%, #2a2000 40%, #111111 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(245,200,66,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(245,200,66,0.06) 0%, transparent 50%);
+  }
+
+  .cover-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+  }
+
+  /* AVATAR */
+  .avatar-wrap {
+    margin-top: -36px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent) 0%, #c8960a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f0f0f;
+    border: 3px solid var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: -1px;
+  }
+
+  /* TITLE */
+  h1.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  h1.page-title span {
+    color: var(--accent);
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: #1c1c00;
+    border: 1px solid #3a3000;
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 36px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+  .callout p {
+    font-size: 14px;
+    color: #bbb;
+    line-height: 1.65;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* QUOTE BLOCK */
+  .quote-block {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 20px;
+    margin-bottom: 32px;
+  }
+
+  .quote-block p {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  .quote-block p:last-child { margin-bottom: 0; }
+
+  .quote-block strong { color: var(--text); font-weight: 600; }
+
+  /* CONTACT PILLS */
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 36px;
+  }
+
+  .contact-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .contact-pill span.label {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* SECTION HEADING */
+  h2.section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* SKILLS GRID */
+  .skills-group { margin-bottom: 28px; }
+
+  .skills-group-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .skills-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .skills-list li {
+    font-size: 14px;
+    color: #bbb;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .skills-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--faint);
+    font-size: 12px;
+  }
+
+  /* HIGHLIGHT CARDS */
+  .highlight-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .highlight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .highlight-card:hover { border-color: #3a3000; }
+
+  .highlight-card .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 6px;
+  }
+
+  .highlight-card .title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .highlight-card .desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TOOLS GRID */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .tool-card .tool-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tool-card .tool-name .icon { font-size: 16px; }
+
+  .tool-card .tool-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-box .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    display: block;
+  }
+
+  .stat-box .label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* CTA */
+  .cta-block {
+    background: #1c1c00;
+    border: 1px solid #3a3000;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .cta-block p {
+    font-size: 15px;
+    color: #ccc;
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+
+  .cta-block .handle {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* FADE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade { animation: fadeUp 0.5s ease forwards; }
+  .fade-1 { animation-delay: 0.05s; opacity: 0; }
+  .fade-2 { animation-delay: 0.15s; opacity: 0; }
+  .fade-3 { animation-delay: 0.25s; opacity: 0; }
+  .fade-4 { animation-delay: 0.35s; opacity: 0; }
+  .fade-5 { animation-delay: 0.45s; opacity: 0; }
+  .fade-6 { animation-delay: 0.55s; opacity: 0; }
+  .fade-7 { animation-delay: 0.65s; opacity: 0; }
+</style>
+</head>
+<body>
+
+  <div class="cover"><div class="cover-grain"></div></div>
+
+  <div class="avatar-wrap fade fade-1">
+    <div class="avatar">GM</div>
+  </div>
+
+  <h1 class="page-title fade fade-1">GMIDave's Portfolio <span>✦</span></h1>
+
+  <div class="callout fade fade-2">
+    <span class="callout-icon">✦</span>
+    <p>this portfolio covers my work as a web3 content writer and x strategist. threads, articles, campaigns, bounties, and the numbers behind them.</p>
+  </div>
+
+  <div class="quote-block fade fade-2">
+    <p>my name is <strong>gmidave</strong>. that stands for GonnaMakeIt Dave.</p>
+    <p>not a title i gave myself for fun. it's a standard i hold every piece of content to.</p>
+    <p>i write for web3. the kind that makes people stop, read, and actually feel something about a project. threads, articles, campaigns. i've covered <strong>defi, ai, nfts, and more</strong> across 15+ projects.</p>
+    <p>i'm not chasing clout. i write because i understand this space, and i know how to make others understand it too.</p>
+    <p>people have read my articles and reached out just to ask how i write the way i do. i don't think that's small. i think that's the whole point.</p>
+    <p>every post deserves to be the best thing someone reads that day. that belief shows up in the output.</p>
+  </div>
+
+  <div class="contact-row fade fade-3">
+    <div class="contact-pill"><span class="label">Name</span> Dave / GMIDave</div>
+    <div class="contact-pill"><span class="label">X</span> @GMIDave</div>
+    <div class="contact-pill"><span class="label">TG</span> @GMIDave</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- STATS -->
+  <h2 class="section-title fade fade-3">by the numbers</h2>
+  <div class="stats-row fade fade-3">
+    <div class="stat-box">
+      <span class="num">15+</span>
+      <span class="label">projects worked with</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">2.1k+</span>
+      <span class="label">x followers</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">430+</span>
+      <span class="label">telegram subscribers</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- WHAT I DO -->
+  <h2 class="section-title fade fade-4">what i do</h2>
+
+  <div class="skills-group fade fade-4">
+    <div class="skills-group-title">Content & Writing</div>
+    <ul class="skills-list">
+      <li>Web3 content writing</li>
+      <li>X thread writing</li>
+      <li>Educational and technical breakdowns</li>
+      <li>Long-form articles and medium posts</li>
+      <li>Storytelling and narrative building</li>
+      <li>Research-driven content</li>
+    </ul>
+  </div>
+
+  <div class="skills-group fade fade-4">
+    <div class="skills-group-title">Social Media & Growth</div>
+    <ul class="skills-list">
+      <li>Social media strategy</li>
+      <li>Content planning and scheduling</li>
+      <li>Community engagement</li>
+      <li>Campaign amplification</li>
+      <li>Bounty and creator program content</li>
+    </ul>
+  </div>
+
+  <div class="skills-group fade fade-4">
+    <div class="skills-group-title">Web3 Knowledge</div>
+    <ul class="skills-list">
+      <li>DeFi concepts and narratives</li>
+      <li>Tokenomics basics</li>
+      <li>Crypto market narratives</li>
+      <li>Ecosystem research</li>
+      <li>AI x crypto intersections</li>
+    </ul>
+  </div>
+
+  <div class="skills-group fade fade-4">
+    <div class="skills-group-title">Creative & Media</div>
+    <ul class="skills-list">
+      <li>Brand voice development</li>
+      <li>Visual content ideation</li>
+      <li>Strategic engagement posting</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- NOTABLE WORK -->
+  <h2 class="section-title fade fade-5">notable work</h2>
+  <div class="highlight-grid fade fade-5">
+
+    <div class="highlight-card">
+      <div class="tag">Campaign</div>
+      <div class="title">Xara x Solana Bounty Campaign</div>
+      <div class="desc">wrote a full x thread and medium article for the #XaraSolana campaign. both pieces were structured to drive engagement and signal credibility for the project.</div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="tag">Creator Program</div>
+      <div class="title">Kaito Yaps Content</div>
+      <div class="desc">produced optimized posts for kaito yaps and kirapay creator programs. content calibrated to hit platform-specific engagement patterns.</div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="tag">Mindshare</div>
+      <div class="title">Tonso AI Mindshare Campaigns</div>
+      <div class="desc">covered solstice finance, multiplifi, and limitless across mindshare-to-earn campaigns. built readable breakdowns that held attention and drove clicks.</div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="tag">Research Content</div>
+      <div class="title">Walrus and Intuition Deep Dives</div>
+      <div class="desc">wrote contest and educational content on walrus (decentralized storage on sui) and intuition's knowledge graph. technical topics made readable for general web3 audiences.</div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="tag">Recognition</div>
+      <div class="title">Articles That Got People Talking</div>
+      <div class="desc">multiple articles received direct praise, with readers reaching out to ask how i write. not algorithmic noise. actual people responding to the work.</div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- TOOLS -->
+  <h2 class="section-title fade fade-6">tools</h2>
+  <div class="tools-grid fade fade-6">
+    <div class="tool-card">
+      <div class="tool-name"><span class="icon">✦</span> X / Twitter</div>
+      <div class="tool-desc">thread writing, engagement strategy, analytics</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name"><span class="icon">✦</span> Medium</div>
+      <div class="tool-desc">long-form articles and campaign writeups</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name"><span class="icon">✦</span> Telegram</div>
+      <div class="tool-desc">community building, content distribution</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name"><span class="icon">✦</span> Canva</div>
+      <div class="tool-desc">social media design, visual content</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name"><span class="icon">✦</span> Claude AI</div>
+      <div class="tool-desc">ideation, content refinement</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name"><span class="icon">✦</span> Twitter Analytics</div>
+      <div class="tool-desc">performance tracking, content optimization</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CTA -->
+  <div class="cta-block fade fade-7">
+    <p>if you want content that sounds like it came from someone who actually cares about your project, you found him.</p>
+    <span class="handle">x: @GMIDave</span>
+    <span class="handle">tg: @GMIDave</span>
+  </div>
+
+</body>
+  </html>
+        
